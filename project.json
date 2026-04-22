@@ -1,0 +1,21 @@
+{
+  "overview": "AuraTracker is a premium personal finance dashboard for tracking expenses, managing budgets, and visualizing spending patterns with rich charts and analytics.",
+  "features": [
+    "Expense logging with categories, dates, and notes",
+    "Monthly budget caps and per-category spending limits",
+    "Interactive dashboard with charts and spending insights",
+    "Search and filter transactions by date, category, and amount",
+    "Budget alerts when spending limits are approached or exceeded",
+    "Responsive design with sidebar navigation and dark/light mode",
+    "Secure per-user data with Internet Identity authentication"
+  ],
+  "category": "productivity",
+  "tags": [
+    "expense-tracker",
+    "personal-finance",
+    "budgeting",
+    "analytics",
+    "dashboard"
+  ],
+  "last_updated": "2026-04-22T07:51:24.763Z"
+}

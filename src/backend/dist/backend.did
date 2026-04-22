@@ -1,0 +1,69 @@
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserId = principal;
+type UpdateExpenseInput = 
+ record {
+   amount: nat;
+   category: text;
+   date: Timestamp;
+   description: opt text;
+ };
+type Timestamp = int;
+type ExpenseId = nat;
+type Expense = 
+ record {
+   amount: nat;
+   category: text;
+   date: Timestamp;
+   description: opt text;
+   id: ExpenseId;
+   owner: UserId;
+ };
+type CreateExpenseInput = 
+ record {
+   amount: nat;
+   category: text;
+   date: Timestamp;
+   description: opt text;
+ };
+type CategorySpending = 
+ record {
+   category: text;
+   total: nat;
+ };
+type CategoryLimit = 
+ record {
+   category: text;
+   limit: nat;
+ };
+type BudgetSettings = 
+ record {
+   categoryLimits: vec CategoryLimit;
+   monthlyCap: opt nat;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  createExpense: (input: CreateExpenseInput) -> (Expense);
+  deleteExpense: (id: ExpenseId) -> (bool);
+  deleteExpenses: (ids: vec ExpenseId) -> (nat);
+  getBudgetSettings: () -> (BudgetSettings) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getCategoryLimit: (category: text) -> (opt nat) query;
+  getCategoryTotal: (category: text, month: nat, year: nat) -> (nat) query;
+  getExpenses: (monthYear: opt record {
+                                 nat;
+                                 nat;
+                               }) -> (vec Expense) query;
+  getMonthlyTotal: (month: nat, year: nat) -> (nat) query;
+  getSpendingBreakdown: (month: nat, year: nat) ->
+   (vec CategorySpending) query;
+  isCallerAdmin: () -> (bool) query;
+  setCategoryLimit: (category: text, limit: nat) -> ();
+  setMonthlyCap: (cap: nat) -> ();
+  updateExpense: (id: ExpenseId, input: UpdateExpenseInput) -> (opt Expense);
+}
